@@ -56,7 +56,7 @@ echo   http://localhost:5000
 echo.
 echo Default credentials:
 echo   Username: admin
-echo   Password: admin123
+echo   Password: printed on first run, or set PYPRE_ADMIN_PASSWORD
 echo.
 echo ================================================
 pause

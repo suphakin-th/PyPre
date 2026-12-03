@@ -1,6 +1,7 @@
 """
 Test authentication system
 """
+import os
 from core.auth_manager import AuthManager
 
 def test_auth():
@@ -11,8 +12,8 @@ def test_auth():
     auth = AuthManager()
 
     # Test 1: Authenticate admin
-    print("\n1. Testing admin login with 'admin123'...")
-    user = auth.authenticate('admin', 'admin123')
+    print("\n1. Testing admin login from PYPRE_ADMIN_PASSWORD...")
+    user = auth.authenticate('admin', os.environ.get('PYPRE_ADMIN_PASSWORD', ''))
     if user:
         print(f"   ✅ Success! User: {user['username']}, Role: {user['role']}")
     else:
@@ -48,7 +49,7 @@ def test_auth():
     with open('data/users.json', 'r') as f:
         users = json.load(f)
         admin_pass = users['admin']['password']
-        if admin_pass == 'admin123':
+        if not admin_pass.startswith('pbkdf2:'):
             print(f"   ⚠️  Password still in plaintext (will upgrade on next login)")
         else:
             print(f"   ✅ Password is hashed: {admin_pass[:20]}...")

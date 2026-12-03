@@ -44,7 +44,7 @@ You should see:
 1. Open your browser to: **http://localhost:5000**
 2. Login with default credentials:
    - **Username:** `admin`
-   - **Password:** `admin123`
+   - **Password:** `$PYPRE_ADMIN_PASSWORD` (or the password printed on first run)
 
 ## Step 4: Upload Sample Data
 

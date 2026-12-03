@@ -7,7 +7,7 @@ The password hashing issue has been resolved. You can now log in!
 ## 🔑 Login Credentials
 
 **Username:** `admin`
-**Password:** `admin123`
+**Password:** `$PYPRE_ADMIN_PASSWORD` (or the password printed on first run)
 
 ## 📍 Dashboard URL
 
@@ -39,7 +39,7 @@ You should see:
 2. You'll be redirected to the login page
 3. Enter:
    - **Username**: `admin`
-   - **Password**: `admin123`
+   - **Password**: `$PYPRE_ADMIN_PASSWORD` (or the password printed on first run)
 4. Click "Login"
 
 ### 3. Access PCHI Dashboard
@@ -78,7 +78,7 @@ When you access `/pchi`, you'll see:
 ## 🆘 Troubleshooting
 
 ### Can't Log In?
-- Ensure you're using `admin` / `admin123`
+- Ensure you're using `admin` / `$PYPRE_ADMIN_PASSWORD`
 - Check that `data/users.json` exists
 - Try registering a new account
 

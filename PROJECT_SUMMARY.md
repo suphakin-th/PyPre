@@ -97,7 +97,7 @@ python app.py
 ### 2. Access
 Open browser: `http://localhost:5000`
 
-Login: `admin` / `admin123`
+Login: `admin` / `$PYPRE_ADMIN_PASSWORD`
 
 ### 3. Use
 1. Upload CSV file

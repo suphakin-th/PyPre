@@ -7,6 +7,20 @@ import os
 from werkzeug.security import generate_password_hash, check_password_hash
 from datetime import datetime
 import hashlib
+import secrets
+
+
+ADMIN_PASSWORD_ENV = 'PYPRE_ADMIN_PASSWORD'
+
+
+def initial_admin_password():
+    configured = os.environ.get(ADMIN_PASSWORD_ENV)
+    return (configured, False) if configured else (secrets.token_urlsafe(16), True)
+
+
+def announce_generated_admin_password(password, generated):
+    if generated:
+        print(f"Generated admin password (set {ADMIN_PASSWORD_ENV} to choose one): {password}")
 
 
 class AuthManager:
@@ -21,18 +35,19 @@ class AuthManager:
         os.makedirs(os.path.dirname(self.users_file), exist_ok=True)
 
         if not os.path.exists(self.users_file):
-            # Create with default admin user using simple hash for compatibility
+            admin_password, generated = initial_admin_password()
             default_users = {
                 'admin': {
                     'id': 'admin',
                     'username': 'admin',
-                    'password': 'admin123',  # Will be upgraded on first login
+                    'password': generate_password_hash(admin_password, method='pbkdf2:sha256'),
                     'email': 'admin@databoard.local',
                     'created_at': datetime.now().isoformat(),
                     'role': 'admin'
                 }
             }
             self._save_users(default_users)
+            announce_generated_admin_password(admin_password, generated)
     
     def _load_users(self):
         """Load users from JSON file"""

@@ -25,7 +25,7 @@ Plus, automatic password upgrade on successful login!
 $ python3 test_auth.py
 
 Testing Authentication System
-1. Testing admin login with 'admin123'...
+1. Testing admin login with PYPRE_ADMIN_PASSWORD...
    ✅ Success! User: admin, Role: admin
 
 2. Testing with wrong password...
@@ -38,7 +38,7 @@ Testing Authentication System
 ## 🔑 Working Credentials
 
 **Username:** `admin`
-**Password:** `admin123`
+**Password:** `$PYPRE_ADMIN_PASSWORD` (or the password printed on first run)
 
 The password is stored securely after first login!
 
@@ -54,7 +54,7 @@ Navigate to: `http://localhost:5000`
 
 ### Step 3: Login
 - Enter username: `admin`
-- Enter password: `admin123`
+- Enter password: `$PYPRE_ADMIN_PASSWORD` (or the password printed on first run)
 - Click Login
 
 ### Step 4: Access PCHI Dashboard
@@ -98,7 +98,7 @@ Expected output: All tests pass ✅
 
 ## 🎉 You're Ready to Go!
 
-1. **Login**: `admin` / `admin123`
+1. **Login**: `admin` / `$PYPRE_ADMIN_PASSWORD`
 2. **Navigate**: `/pchi`
 3. **Explore**: 447K+ claims with beautiful visualizations
 4. **Analyze**: Use filters to drill down into your data
