@@ -32,7 +32,7 @@ Open browser: `http://localhost:5000`
 
 **Credentials:**
 - Username: `admin`
-- Password: `admin123`
+- Password: `$PYPRE_ADMIN_PASSWORD` (or the password printed on first run)
 
 ### 3️⃣ Access Dashboard
 Navigate to: `http://localhost:5000/pchi`
@@ -211,7 +211,7 @@ python3 app.py
 ```bash
 # Reset users file
 rm data/users.json
-python3 app.py  # Will recreate with admin/admin123
+python3 app.py  # Will recreate with admin / $PYPRE_ADMIN_PASSWORD
 ```
 
 ### If dashboard is blank:
@@ -287,7 +287,7 @@ Your dashboard is **fast**:
 Before you start using, verify:
 
 - ✅ Flask running on port 5000
-- ✅ Can login with admin/admin123
+- ✅ Can login with admin / $PYPRE_ADMIN_PASSWORD
 - ✅ Dashboard loads at /pchi
 - ✅ All 6 KPIs display
 - ✅ All 10 charts render
@@ -314,7 +314,7 @@ You now have a **production-ready, professional-grade dashboard** for analyzing 
 ✨ Tested and verified
 
 ### How to Access:
-1. Login: `http://localhost:5000` (admin/admin123)
+1. Login: `http://localhost:5000` (admin / $PYPRE_ADMIN_PASSWORD)
 2. Dashboard: `http://localhost:5000/pchi`
 3. Explore: Use filters and charts
 4. Enjoy: Your data comes alive!

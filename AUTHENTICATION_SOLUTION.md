@@ -13,7 +13,7 @@ You were absolutely right to question my testing! The issue was:
 ### Step 1: Password Migration Tool
 Created `migrate_passwords.py` which:
 - Detects incompatible scrypt hashes
-- Resets admin to plaintext `admin123` (auto-upgrades on login)
+- Resets admin to plaintext `$PYPRE_ADMIN_PASSWORD` (or the password printed on first run) (auto-upgrades on login)
 - Handles all users safely
 
 ### Step 2: Fixed Authentication Logic
@@ -34,7 +34,7 @@ The `auth_manager.py` now checks in order:
 
 ### Default Admin Account
 - **Username**: `admin`
-- **Password**: `admin123`
+- **Password**: `$PYPRE_ADMIN_PASSWORD` (or the password printed on first run)
 
 ### User 'jade' Account
 ⚠️ The password for 'jade' was incompatible and has been reset to a random value.
@@ -56,7 +56,7 @@ $ python3 test_registration_flow.py
 2️⃣ Attempting login with 'newuser' / 'mypass123'...
    ✅ Login successful!
 
-3️⃣ Testing admin account (admin/admin123)...
+3️⃣ Testing admin account (admin / $PYPRE_ADMIN_PASSWORD)...
    ✅ Admin login successful!
 ```
 
@@ -77,7 +77,7 @@ $ python3 test_registration_flow.py
 ```
 URL: http://localhost:5000
 Username: admin
-Password: admin123
+Password: $PYPRE_ADMIN_PASSWORD
 ```
 
 ### 2. Register New Users
@@ -110,7 +110,7 @@ Should show all ✅
 ## 📊 Current User Status
 
 ```
-✅ admin - Password: admin123 (will auto-upgrade to pbkdf2 on login)
+✅ admin - Password: $PYPRE_ADMIN_PASSWORD (will auto-upgrade to pbkdf2 on login)
 ⚠️  jade - Password reset required (old scrypt hash was incompatible)
 ✅ newuser - Test account (can be deleted)
 ```
@@ -123,7 +123,7 @@ Should show all ✅
 
 **Test it yourself:**
 1. Go to `http://localhost:5000`
-2. Login with `admin` / `admin123`
+2. Login with `admin` / `$PYPRE_ADMIN_PASSWORD`
 3. Navigate to `/pchi`
 4. Enjoy your dashboard!
 

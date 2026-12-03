@@ -8,7 +8,7 @@ You were right - I hadn't properly tested with the old password hashes. The issu
 
 ```
 Username: admin
-Password: admin123
+Password: $PYPRE_ADMIN_PASSWORD
 ```
 
 ## 📍 Steps to Access Dashboard
@@ -23,7 +23,7 @@ Navigate to: **http://localhost:5000**
 
 ### 3. Login
 - Enter username: **admin**
-- Enter password: **admin123**
+- Enter password: **$PYPRE_ADMIN_PASSWORD**
 - Click Login
 
 ### 4. Access PCHI Dashboard
@@ -46,7 +46,7 @@ python3 test_registration_flow.py
 ## 🎯 What Was Fixed
 
 1. **Old scrypt hashes** were incompatible → **Migrated to pbkdf2**
-2. **Admin password** was hashed incorrectly → **Reset to admin123**
+2. **Admin password** was hashed incorrectly → **Reset to PYPRE_ADMIN_PASSWORD**
 3. **Authentication logic** had gaps → **Fixed to handle all cases**
 
 ## 📊 Your Dashboard Awaits

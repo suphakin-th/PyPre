@@ -3,6 +3,7 @@ Migrate old scrypt passwords to compatible format
 """
 import json
 from werkzeug.security import generate_password_hash
+from core.auth_manager import ADMIN_PASSWORD_ENV, initial_admin_password, announce_generated_admin_password
 
 def migrate_passwords():
     print("=" * 60)
@@ -43,11 +44,11 @@ def migrate_passwords():
         elif len(password) < 100:  # Likely plaintext
             print(f"⚠️  User '{username}' - has plaintext password (will auto-upgrade on login)")
 
-    # Special handling for admin - reset to known password
     if 'admin' in users:
-        print(f"\n🔑 Resetting admin password to: admin123")
-        users['admin']['password'] = 'admin123'  # Will upgrade on first login
+        admin_password, generated = initial_admin_password()
+        users['admin']['password'] = generate_password_hash(admin_password, method='pbkdf2:sha256')
         users['admin']['needs_reset'] = False
+        announce_generated_admin_password(admin_password, generated)
 
     # Save
     with open(users_file, 'w') as f:
@@ -56,7 +57,7 @@ def migrate_passwords():
     print(f"\n" + "=" * 60)
     print(f"✅ Migration complete!")
     print(f"   - {len(migrated)} users need password reset")
-    print(f"   - admin password reset to: admin123")
+    print(f"   - admin password reset (see {ADMIN_PASSWORD_ENV})")
     print(f"=" * 60)
 
     if migrated:

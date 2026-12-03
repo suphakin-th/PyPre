@@ -1,6 +1,7 @@
 """
 Test the actual registration and login flow
 """
+import os
 from core.auth_manager import AuthManager
 import json
 
@@ -71,8 +72,8 @@ def test_registration_flow():
         print(f"   3. SHA256 match: {result}")
 
     # Test 3: Try with admin account
-    print("\n3️⃣ Testing admin account (admin/admin123)...")
-    user = auth.authenticate('admin', 'admin123')
+    print("\n3️⃣ Testing admin account (admin / PYPRE_ADMIN_PASSWORD)...")
+    user = auth.authenticate('admin', os.environ.get('PYPRE_ADMIN_PASSWORD', ''))
     if user:
         print(f"   ✅ Admin login successful!")
     else:
